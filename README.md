@@ -1,0 +1,94 @@
+# Open-access field epidemiology, 2020 to 2025: which journals, how many a year, and where
+
+A worked example for [Fieldwork](https://github.com/fieldwork-app/fieldwork). It asks three questions of the published
+literature, using Fieldwork's own steps, and records where those steps fell short:
+
+1. **Which journals publish open-access field epidemiology?**
+2. **How many works a year?**
+3. **Where are the institutions of the authors?**
+
+The search: the terms *field epidemiology*, *outbreak investigation* and *field epidemiology training* (any one of
+them), open access only, published 2020 to 2025, in OpenAlex, Europe PMC and PubMed Central, every page each source
+holds. Run on 1 December 2026.
+
+| Source | Works sent | Of | Requests |
+| --- | --- | --- | --- |
+| OpenAlex | 20,669 | 20,669 | 104 |
+| Europe PMC | 6,763 | 6,763 | 7 |
+| PubMed Central | 9,999 | 12,616 | 52 (it gives at most 10,000 IDs for one search) |
+
+**25,634 works** after works found by more than one source were merged by DOI.
+
+## In Fieldwork
+
+`fieldwork-project.json.gz` is the project: one workflow, one search, three branches.
+
+- **Search terms** → **Find literature for each term**, the search as kept (no network when it runs).
+- **Total within groups** by journal (ISSN and name) → **Table**: works in each journal.
+- **Total within groups** by year → **Chart**: works each year.
+- **Appraise works** (no work decided: every work is *not screened*) → **Table of appraised works**, one row per
+  country of a work → **Total within groups** by country → **Join a table to the study area**, the study area
+  *The world's countries* → **Map**.
+
+It is one workflow because a project file holds each workflow's data inline: three workflows would hold the search
+three times.
+
+## What it finds
+
+**Journals.** 4,105 journals by ISSN. Most works:
+
+| Works | ISSN | Journal |
+| --- | --- | --- |
+| 3,456 | 1937-8688 | Pan African Medical Journal |
+| 369 | 3088-2311 | Weekly Epidemiological Surveillance Report, Thailand (named in Thai by OpenAlex) |
+| 367 | 1932-6203 | PLoS ONE |
+| 353 | 1664-302X | Frontiers in Microbiology |
+| 319 | 1080-6040 | Emerging Infectious Diseases |
+
+2,664 works have no ISSN: preprint servers (Research Square, medRxiv, bioRxiv), repositories (Zenodo, university
+repositories) and books, and 498 with no journal named at all.
+
+**Years.** 3,741 in 2020, 4,792 in 2021, 4,477 in 2022, 3,876 in 2023, 4,089 in 2024, 4,653 in 2025, and 6 dated 2026 by
+their sources, kept as given.
+
+**Countries.** 18,222 works name at least one country for an author's institution; 7,412 name none. 195 countries are
+named; 190 of them join to geoBoundaries' countries. Five do not, because geoBoundaries publishes no country for them:
+Puerto Rico (PR), Hong Kong (HK), Macao (MO), Kosovo (XK) and Sint Maarten (SX). A work with authors in three countries
+counts once in each.
+
+## Where Fieldwork fell short, and what was done
+
+Found by building this example, each fixed in Fieldwork 0.210 with a test that failed first:
+
+| Found | Done |
+| --- | --- |
+| Each source's first page only: 186 works, ranked by relevance | Every page read |
+| A journal by its name, spelled two ways | By ISSN; a work with no ISSN takes the ISSN of the one journal in the search with its name (PubMed Central gives none: the Pan African Medical Journal was two journals) |
+| Three authors kept, no institutions or countries | Every author, with ORCID, institutions and countries, as the source gave them |
+| A count said as *rows* and *value* | Said as *works* |
+| No world boundaries to join to | The world's countries, held in the boundaries repository |
+| Countries given as two-letter codes, boundaries as three | Joined by either code |
+| 23 of 233 countries refused as a study area (the antimeridian, Antarctica, simplified rings) | An outline taken as published is kept as published |
+| A search of every page could not be saved on the device | Kept in the device's payload store |
+
+## Files
+
+| File | What it is |
+| --- | --- |
+| `fieldwork-project.json.gz` | The Fieldwork project |
+| `data/terms.csv` | The search terms |
+| `data/search.json.gz` | The search as Fieldwork kept it, abstracts removed |
+| `scripts/search.mjs` | Runs the search with Fieldwork's own search (an OpenAlex key needed) |
+| `scripts/build_project.mjs` | Builds the project with Fieldwork's own modules and runs it before writing |
+| `provenance.json` | What was run, when, and with which versions |
+
+## What this does not establish
+
+A work found matched the words; nobody has read it. The counts are of what three sources held on 1 December 2026, and
+PubMed Central's last 2,617 works were not read. A country is an author's institution's country, not the study's
+setting. Nothing here ranks journals by quality.
+
+## Licence and credit
+
+See `LICENSE-data`. OpenAlex's data is CC0; Europe PMC's and PubMed Central's records keep their services' terms;
+abstracts were removed; the world's countries keep each country's licence, 89 of them share-alike.

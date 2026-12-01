@@ -1,0 +1,17 @@
+The scripts in scripts/, data/terms.csv and this repository's text are released under the Creative Commons Attribution
+4.0 International licence (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+Attribution: Fieldwork worked example, "Open-access field epidemiology, 2020 to 2025", digital-twin-ph.
+
+What the sources returned keeps its owners' terms and is not relicensed by the above:
+- Works from OpenAlex (https://openalex.org), whose data is released under CC0 1.0.
+- Works from Europe PMC (https://europepmc.org) and from PubMed Central through NCBI's E-utilities
+  (https://www.ncbi.nlm.nih.gov/pmc/): their bibliographic records, under those services' terms of use. These terms were
+  not reviewed for this repository (2026-12-01).
+- Abstracts are their publishers' text. They were removed before the search was saved, and none is in this repository.
+
+The world's countries in the project file are geoBoundaries' simplified ADM0 outlines (https://www.geoboundaries.org),
+each under its own licence, as the boundaries repository lists them country by country
+(https://github.com/digital-twin-ph/boundaries, ALL/ADM0/sources.csv and ALL/ADM0-share-alike/sources.csv). 89 of the
+233 are share-alike, ODbL 1.0 or CC BY-SA: those outlines, in the project file, stay under their own terms.
+Cite geoBoundaries as: Runfola, D. et al. (2020) geoBoundaries: A global database of political administrative
+boundaries. PLoS ONE 15(4): e0231866. https://doi.org/10.1371/journal.pone.0231866

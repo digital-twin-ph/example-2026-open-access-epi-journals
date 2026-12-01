@@ -1,0 +1,56 @@
+{
+ "what": "An open-access literature search on field epidemiology, 2020 to 2025, in three sources, and the Fieldwork project that asks which journals, how many a year and where.",
+ "search": {
+  "by": "scripts/search.mjs",
+  "ran": "2026-12-01T04:45:08Z to 2026-12-01T04:51:00Z",
+  "terms": "data/terms.csv",
+  "openAccessOnly": true,
+  "years": [
+   2020,
+   2025
+  ],
+  "sources": {
+   "openalex": {
+    "sent": 20669,
+    "reported": 20669,
+    "requests": 104
+   },
+   "europe-pmc": {
+    "sent": 6763,
+    "reported": 6763,
+    "requests": 7
+   },
+   "pmc": {
+    "sent": 9999,
+    "reported": 12616,
+    "requests": 52,
+    "stopped": "PubMed Central gives at most 10,000 IDs for one search"
+   }
+  },
+  "works": 25634,
+  "abstractsRemoved": 21143,
+  "file": "data/search.json.gz",
+  "sha256": "8fb06e908b197fc24da0c3f52b21d69a445777f1e93a25bb93215cedbf753ce9"
+ },
+ "project": {
+  "by": "scripts/build_project.mjs",
+  "fieldwork": {
+   "repository": "https://github.com/fieldwork-app/fieldwork",
+   "commit": "5a430dddc3a37ee92e9660c144efb00714ea306f",
+   "version": "0.210.0 (in development)"
+  },
+  "boundaries": {
+   "repository": "https://github.com/digital-twin-ph/boundaries",
+   "commit": "fabc86a",
+   "levels": [
+    "ALL/ADM0",
+    "ALL/ADM0-share-alike"
+   ],
+   "countries": 233
+  },
+  "file": "fieldwork-project.json.gz",
+  "sha256": "72e1f82fb4b55b068ab2a5d1e57fb3f20282584c65746127a7de42d2172ad4aa"
+ },
+ "licence": "LICENSE-data",
+ "doesNotEstablish": "That any work found is about field epidemiology: nobody has read them. The counts are of what the sources held on 2026-12-01."
+}
