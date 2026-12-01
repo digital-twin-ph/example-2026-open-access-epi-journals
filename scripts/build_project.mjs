@@ -89,7 +89,7 @@ const workflows = [];
      edge(byCountry.id, join.id, 'records'), edge(area.id, join.id, 'area'), edge(join.id, map.id, 'polygons')]));
 }
 
-const bundle = {schema: 'fieldwork/project/2', exportedAt: new Date().toISOString(), project: {schema: 'fieldwork/project/2', id: project,
+const bundle = {schema: 'fieldwork/project-document/1', exportedAt: new Date().toISOString(), project: {schema: 'fieldwork/project/2', id: project,
   name: 'Open-access field epidemiology, 2020 to 2025', subject: 'Open-access field epidemiology in three sources: which journals, how many a year, '
     + 'and the countries of its authors’ institutions', workflows: workflows.map(w => w.key), createdAt: '2026-11-30T00:00:00.000Z',
   changedAt: new Date().toISOString()}, workflows};
