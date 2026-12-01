@@ -82,7 +82,7 @@ const workflows = [];
   const area = studyArea(id('study_area'), 1240, 820);
   const join = {type: 'join_table_to_area', id: id('join_table_to_area'), x: 1540, y: 560, params: {label: 'Works on each country', keyField: 'country', normalisation: 'exact'}};
   const map = {type: 'map_output', id: id('map_output'), x: 1840, y: 560, params: {label: 'Works by the countries of their authors’ institutions'}};
-  workflows.push(workflow(1, 'Open-access field epidemiology: which journals, how many a year, and where', [t, lit, journals, journalsOut, years, chart,
+  workflows.push(workflow(1, 'Which journals publish open-access field epidemiology, how many works a year, and where are their authors?', [t, lit, journals, journalsOut, years, chart,
     appraise, countries, byCountry, area, join, map],
     [e, edge(lit.id, journals.id, 'records'), edge(journals.id, journalsOut.id, 'table'), edge(lit.id, years.id, 'records'), edge(years.id, chart.id, 'records'),
      edge(lit.id, appraise.id, 'works'), edge(appraise.id, countries.id, 'works'), edge(countries.id, byCountry.id, 'records'),
