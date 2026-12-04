@@ -11,4 +11,7 @@ What the sources returned keeps its owners' terms and is not relicensed by the a
 
 The world's countries in the project file are Natural Earth's countries at 1:50m, release 5.1.2
 (https://www.naturalearthdata.com/), public domain, as the boundaries repository holds them
-(https://github.com/digital-twin-ph/boundaries, ALL/ADM0-natural-earth-50m). Made with Natural Earth.
+(https://github.com/digital-twin-ph/boundaries, ALL/ADM0-natural-earth-50m). Made with Natural Earth. France's overseas
+departments are Natural Earth's own pieces of France, split off as units of their own. Gibraltar's outline is
+geoBoundaries' (https://www.geoboundaries.org, GIB-ADM0-6346334), CC BY 4.0, drawn from Sentinel-2 land cover: credit
+geoBoundaries and the source it names. The boundaries repository's provenance.json lists each change.

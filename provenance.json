@@ -36,20 +36,20 @@
   "by": "scripts/build_project.mjs",
   "fieldwork": {
    "repository": "https://github.com/fieldwork-app/fieldwork",
-   "commit": "40da3c71",
+   "commit": "358fe132",
    "version": "0.214.0 (in development)"
   },
   "boundaries": {
    "repository": "https://github.com/digital-twin-ph/boundaries",
-   "commit": "28163f8",
+   "commit": "f0cb20d",
    "levels": [
     "ALL/ADM0-natural-earth-50m"
    ],
-   "countries": 242,
-   "source": "Natural Earth 1:50m countries, 5.1.2, public domain: drawn for a world map, never measured from"
+   "countries": 248,
+   "source": "Natural Earth 1:50m countries, 5.1.2, public domain, with France's overseas departments split off, Gibraltar from geoBoundaries (CC BY 4.0) and Kosovo coded XKX: drawn for a world map, never measured from"
   },
   "file": "fieldwork-project.json.gz",
-  "sha256": "95b247c30bf2c4f533a5e08b34d490fc2221a6c11db1f002ff5b0d43dcaca454"
+  "sha256": "40dfc97db11763e1cc1da76040e561b20ac077cb4cca1653befc3430cffd32d9"
  },
  "licence": "LICENSE-data",
  "doesNotEstablish": "That any work found is about field epidemiology: nobody has read them. The counts are of what the sources held on 2026-12-01."
