@@ -28,7 +28,7 @@ holds. Run on 1 December 2026.
 - **Total within groups** by year → **Chart**: works each year.
 - **Appraise works** (no work decided: every work is *not screened*) → **Table of appraised works**, one row per
   country of a work → **Total within groups** by country → **Join a table to the study area**, the study area
-  *The world's countries* → **Map**.
+  *The world's countries, for a world map* (Natural Earth 1:50m) → **Map**.
 
 It is one workflow because a project file holds each workflow's data inline: three workflows would hold the search
 three times.
@@ -52,9 +52,15 @@ repositories) and books, and 498 with no journal named at all.
 their sources, kept as given.
 
 **Countries.** 18,222 works name at least one country for an author's institution; 7,412 name none. 195 countries are
-named; 190 of them join to geoBoundaries' countries. Five do not, because geoBoundaries publishes no country for them:
-Puerto Rico (PR), Hong Kong (HK), Macao (MO), Kosovo (XK) and Sint Maarten (SX). A work with authors in three countries
-counts once in each.
+named; 189 of them join to Natural Earth's countries at 1:50m. Six do not: French Guiana (GF, 75 authorships), Réunion
+(RE, 47), Guadeloupe (GP, 23) and Martinique (MQ, 5), which Natural Earth draws within France; Gibraltar (GI, 2), which
+it does not draw; and Kosovo (XK, 23), which has no code in Natural Earth and no three-letter code in Fieldwork's table.
+They are left unmatched, as the source gives them, and the join says so. A work with authors in three countries counts
+once in each.
+
+**The outlines are drawn for a map of the world, never measured from.** Until 2026-12-04 the map used geoBoundaries'
+233 countries, 1.75 million vertices, which hung Edge when the study area was opened; Natural Earth's 242 are 99,613
+(Fieldwork's experiment 52).
 
 ## Where Fieldwork fell short, and what was done
 
@@ -91,4 +97,4 @@ setting. Nothing here ranks journals by quality.
 ## Licence and credit
 
 See `LICENSE-data`. OpenAlex's data is CC0; Europe PMC's and PubMed Central's records keep their services' terms;
-abstracts were removed; the world's countries keep each country's licence, 89 of them share-alike.
+abstracts were removed; the world's countries are Natural Earth's, public domain.

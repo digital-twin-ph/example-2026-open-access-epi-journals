@@ -36,20 +36,20 @@
   "by": "scripts/build_project.mjs",
   "fieldwork": {
    "repository": "https://github.com/fieldwork-app/fieldwork",
-   "commit": "5a430dddc3a37ee92e9660c144efb00714ea306f",
-   "version": "0.210.0 (in development)"
+   "commit": "40da3c71",
+   "version": "0.214.0 (in development)"
   },
   "boundaries": {
    "repository": "https://github.com/digital-twin-ph/boundaries",
-   "commit": "fabc86a",
+   "commit": "28163f8",
    "levels": [
-    "ALL/ADM0",
-    "ALL/ADM0-share-alike"
+    "ALL/ADM0-natural-earth-50m"
    ],
-   "countries": 233
+   "countries": 242,
+   "source": "Natural Earth 1:50m countries, 5.1.2, public domain: drawn for a world map, never measured from"
   },
   "file": "fieldwork-project.json.gz",
-  "sha256": "291490065e61497ac1b52fb7b0fbc377cf538275519962ebb01a0d8b4ce04a2c"
+  "sha256": "95b247c30bf2c4f533a5e08b34d490fc2221a6c11db1f002ff5b0d43dcaca454"
  },
  "licence": "LICENSE-data",
  "doesNotEstablish": "That any work found is about field epidemiology: nobody has read them. The counts are of what the sources held on 2026-12-01."

@@ -2,7 +2,7 @@
 // authors' institutions.
 //
 // Built with Fieldwork's own modules, as the other worked examples are: the search kept by scripts/search.mjs, the
-// world's countries as Study area reads them from the boundaries Fieldwork holds, each workflow's inventory by
+// world's countries for a world map (Natural Earth 1:50m) as Study area reads them from the boundaries Fieldwork holds, each workflow's inventory by
 // syncProjectManifest, and every workflow run headless by executeWorkflow before the file is written.
 //
 // node scripts/build_project.mjs <a Fieldwork checkout, built> <the boundaries checkout>
@@ -17,19 +17,21 @@ if (!fieldwork || !boundaries) throw new Error('Give the paths of a built Fieldw
 const from = path => import(pathToFileURL(join(fieldwork, 'build', path)).href);
 const root = join(dirname(new URL(import.meta.url).pathname), '..');
 
-// THE WORLD'S COUNTRIES, read as the picker reads them: each file at the commit Fieldwork pins, checked by its digest.
+// THE WORLD'S COUNTRIES FOR A WORLD MAP, read as the picker reads them: each file at the commit Fieldwork pins, checked by its
+// digest. Natural Earth's 1:50m countries since 2026-12-04, for a map drawn and joined by code and never measured from
+// (Fieldwork's experiment 52): geoBoundaries' 1.75 million vertices had hung Edge.
 globalThis.fetch = async url => {
   const path = String(url).split(/boundaries\/[0-9a-f]{40}\//)[1];
   const commit = String(url).match(/boundaries\/([0-9a-f]{40})\//)[1];
   return new Response(execFileSync('git', ['-C', boundaries, 'show', `${commit}:${path}`], {maxBuffer: 1 << 30}), {status: 200});
 };
-const {heldWorld, HELD} = await from('boundaries-held.js');
+const {heldWorldMap, HELD} = await from('boundaries-held.js');
 const {readUnits, publishedRings} = await from('boundary-source.js');
 const {validatePublishedGeometry, boundaryFingerprint} = await from('study-area.js');
 const {syncProjectManifest} = await from('project-manifest.js');
 const {executeWorkflow, validateWorkflow} = await from('core.js');
 
-const {level, shapes} = await heldWorld(() => {});
+const {level, shapes} = await heldWorldMap(() => {});
 const units = readUnits(level, JSON.parse(shapes));
 const parts = [], owners = [];
 for (const u of units) { const r = publishedRings(u.geometry); if (r) for (const p of r.parts) { parts.push(p); owners.push(u); } }
@@ -41,7 +43,7 @@ const studyArea = (id, x, y) => ({type: 'study_area', id, x, y, params: {source:
   geometry, boundary: {boundaryID: level.boundaryID, unitID: units.map(u => u.id).join(' '), unitName: units.map(u => u.name).join(', '),
     source: level.source, licence: level.licence, licenceSource: level.licenceSource, yearRepresented: level.yearRepresented,
     canonical: level.canonical, retrievedFrom: level.geoJsonUrl, retrievedAt, units: owners.map(u => ({id: u.id, name: u.name, code: u.code})),
-    vertices, publishedHash: boundaryFingerprint(geometry)}}});
+    vertices, publishedHash: boundaryFingerprint(geometry), cartographic: level.cartographic}}});
 
 // THE SEARCH, as scripts/search.mjs kept it.
 const kept = JSON.parse(gunzipSync(readFileSync(join(root, 'data', 'search.json.gz'))));

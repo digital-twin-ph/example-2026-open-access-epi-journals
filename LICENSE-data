@@ -9,9 +9,6 @@ What the sources returned keeps its owners' terms and is not relicensed by the a
   not reviewed for this repository (2026-12-01).
 - Abstracts are their publishers' text. They were removed before the search was saved, and none is in this repository.
 
-The world's countries in the project file are geoBoundaries' simplified ADM0 outlines (https://www.geoboundaries.org),
-each under its own licence, as the boundaries repository lists them country by country
-(https://github.com/digital-twin-ph/boundaries, ALL/ADM0/sources.csv and ALL/ADM0-share-alike/sources.csv). 89 of the
-233 are share-alike, ODbL 1.0 or CC BY-SA: those outlines, in the project file, stay under their own terms.
-Cite geoBoundaries as: Runfola, D. et al. (2020) geoBoundaries: A global database of political administrative
-boundaries. PLoS ONE 15(4): e0231866. https://doi.org/10.1371/journal.pone.0231866
+The world's countries in the project file are Natural Earth's countries at 1:50m, release 5.1.2
+(https://www.naturalearthdata.com/), public domain, as the boundaries repository holds them
+(https://github.com/digital-twin-ph/boundaries, ALL/ADM0-natural-earth-50m). Made with Natural Earth.
