@@ -1,11 +1,12 @@
 # Open-access field epidemiology, 2020 to 2025: which journals, how many a year, and where
 
-A worked example for [Fieldwork](https://github.com/fieldwork-app/fieldwork). It asks three questions of the published
+A worked example for [Fieldwork](https://github.com/fieldwork-app/fieldwork). It asks four questions of the published
 literature, using Fieldwork's own steps, and records where those steps fell short:
 
 1. **Which journals publish open-access field epidemiology?**
 2. **How many works a year?**
 3. **Where are the institutions of the authors?**
+4. **Which countries' authors publish together?**
 
 The search: the terms *field epidemiology*, *outbreak investigation* and *field epidemiology training* (any one of
 them), open access only, published 2020 to 2025, in OpenAlex, Europe PMC and PubMed Central, every page each source
@@ -21,7 +22,7 @@ holds. Run on 1 December 2026.
 
 ## In Fieldwork
 
-`fieldwork-project.json.gz` is the project: one workflow, one search, three branches.
+`fieldwork-project.json.gz` is the project: one workflow, one search, four branches.
 
 - **Search terms** → **Find literature for each term**, the search as kept (no network when it runs).
 - **Total within groups** by journal (ISSN and name) → **Table**: works in each journal.
@@ -29,9 +30,11 @@ holds. Run on 1 December 2026.
 - **Appraise works** (no work decided: every work is *not screened*) → **Table of appraised works**, one row per
   country of a work → **Total within groups** by country → **Join a table to the study area**, the study area
   *The world's countries, for a world map* (Natural Earth 1:50m) → **Map**.
+- The same table of countries → two **Shape as a network** steps, members `country` linked by the `work` they share,
+  counted fully, one giving the nodes (placed by forces from seed 1) and one the links → **Network**.
 
-It is one workflow because a project file holds each workflow's data inline: three workflows would hold the search
-three times.
+It is one workflow because a project file holds each workflow's data inline: four workflows would hold the search
+four times.
 
 ## What it finds
 
@@ -58,6 +61,13 @@ Guadeloupe (GP, 23) and Martinique (MQ, 5), which Natural Earth draws within Fra
 Gibraltar (GI, 2), which it does not draw at 1:50m, is geoBoundaries' outline; and Kosovo (XK, 23) has XKX, geoBoundaries'
 code, with XK, OpenAlex's, in Fieldwork's table. A work with authors in three countries counts
 once in each.
+
+**Countries publishing together.** 195 countries and 5,129 links: two countries are linked when a work has authors'
+institutions in both, and a link's weight is the number of such works. Six connected groups: 190 countries in one, and
+5 with no link, named only on works with no other country. Most linked: the United States (170 countries), the United
+Kingdom (153), France (149), Germany (133), Brazil (130). Where a country sits in the drawing, and how far apart two
+sit, mean nothing a reader can measure; and the network says who publishes this topic together, not where the disease
+is.
 
 **The outlines are drawn for a map of the world, never measured from.** Until 2026-12-04 the map used geoBoundaries'
 233 countries, 1.75 million vertices, which hung Edge when the study area was opened; Natural Earth's, with the changes, are 248 and 98,022

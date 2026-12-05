@@ -84,11 +84,19 @@ const workflows = [];
   const area = studyArea(id('study_area'), 1240, 820);
   const join = {type: 'join_table_to_area', id: id('join_table_to_area'), x: 1540, y: 560, params: {label: 'Works on each country', keyField: 'country', normalisation: 'exact'}};
   const map = {type: 'map_output', id: id('map_output'), x: 1840, y: 560, params: {label: 'Works by the countries of their authors’ institutions'}};
+  // Which countries' authors publish together? (2026-12-05: the network output added to the example.) The same table of
+  // countries of works, shaped as a membership network: two countries linked when a work has authors in both, counted
+  // fully; its nodes placed by forces from seed 1, and drawn by Network.
+  const shape = {shape: 'membership', member: 'country', group: 'work', counting: 'full'};
+  const nodes = {type: 'shape_table_as_network', id: id('shape_table_as_network'), x: 1240, y: 1080, params: {label: 'Countries, linked by shared works', ...shape, gives: 'nodes', layout: 'force', seed: 1}};
+  const links = {type: 'shape_table_as_network', id: id('shape_table_as_network'), x: 1240, y: 1300, params: {label: 'Links between countries', ...shape, gives: 'links'}};
+  const network = {type: 'network_output', id: id('network_output'), x: 1540, y: 1180, params: {label: 'Countries whose authors publish together'}};
   workflows.push(workflow(1, 'Which journals publish open-access field epidemiology, how many works a year, and where are their authors?', [t, lit, journals, journalsOut, years, chart,
-    appraise, countries, byCountry, area, join, map],
+    appraise, countries, byCountry, area, join, map, nodes, links, network],
     [e, edge(lit.id, journals.id, 'records'), edge(journals.id, journalsOut.id, 'table'), edge(lit.id, years.id, 'records'), edge(years.id, chart.id, 'records'),
      edge(lit.id, appraise.id, 'works'), edge(appraise.id, countries.id, 'works'), edge(countries.id, byCountry.id, 'records'),
-     edge(byCountry.id, join.id, 'records'), edge(area.id, join.id, 'area'), edge(join.id, map.id, 'polygons')]));
+     edge(byCountry.id, join.id, 'records'), edge(area.id, join.id, 'area'), edge(join.id, map.id, 'polygons'),
+     edge(countries.id, nodes.id, 'records'), edge(countries.id, links.id, 'records'), edge(nodes.id, network.id, 'nodes'), edge(links.id, network.id, 'links')]));
 }
 
 const bundle = {schema: 'fieldwork/project-document/1', exportedAt: new Date().toISOString(), project: {schema: 'fieldwork/project/2', id: project,
@@ -108,7 +116,7 @@ for (const w of workflows) {
   const failed = run.unfinished?.length ? run.unfinished.map(u => `${u.nodeId}: ${u.message}`).join('; ') : '';
   if (failed) throw new Error(`${w.document.name}: ${failed}`);
   console.log(`ran in ${Date.now() - t0} ms: ${w.document.name}`);
-  for (const r of run.receipts) if (r.method && /group_table|join_table|appraise|appraised/.test(r.nodeId)) console.log(`  ${r.nodeId}: ${r.method.slice(0, 300)}`);
+  for (const r of run.receipts) if (r.method && /group_table|join_table|appraise|appraised|shape_table/.test(r.nodeId)) console.log(`  ${r.nodeId}: ${r.method.slice(0, 300)}`);
 }
 const text = JSON.stringify(bundle);
 writeFileSync(join(root, 'fieldwork-project.json.gz'), gzipSync(text));
