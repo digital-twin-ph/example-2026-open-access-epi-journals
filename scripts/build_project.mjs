@@ -52,6 +52,27 @@ const lines = readFileSync(join(root, 'data', 'terms.csv'), 'utf8').trim().split
 const terms = {kind: 'data-table', keys: ['concept', 'term'], valueField: 'n', rows: lines.map(([concept, term]) => ({key: {concept, term}, value: null})),
   rowCount: lines.length, missingValueCount: lines.length, source: {filename: 'terms.csv'}};
 
+// THE LITERATURE TYPES A WORK IS CLASSED BY (2026-12-05; the practitioner: "For epidemiology works we can use established
+// literature types for the domain"): study designs as the appraisal tools and EQUATOR's reporting guidelines name them,
+// and the kinds of article that are not studies, after Fieldwork's experiment 232. No work is classed here: classing is
+// the reader's, in Appraise works' Configure….
+const csvRows = text => {
+  const rows = [];let row = [], cell = '', quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) { if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; } else if (c === '"') quoted = false; else cell += c; }
+    else if (c === '"') quoted = true;
+    else if (c === ',') { row.push(cell); cell = ''; }
+    else if (c === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+    else if (c !== '\r') cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+};
+const [classKeys, ...classLines] = csvRows(readFileSync(join(root, 'data', 'work-classes.csv'), 'utf8').trim());
+const classTable = {kind: 'data-table', keys: classKeys, valueField: 'n', rows: classLines.map(r => ({key: Object.fromEntries(classKeys.map((k, i) => [k, r[i] ?? ''])), value: null})),
+  rowCount: classLines.length, missingValueCount: classLines.length, source: {filename: 'work-classes.csv'}};
+
 const project = 'open-access-epi-journals-2026';
 let next = 0;
 const id = type => `${type}-${1797000000000 + (next++) * 1000}`;
@@ -71,6 +92,14 @@ const workflow = (n, name, nodes, edges) => ({key: `${project}/w${n}`, document:
 const workflows = [];
 {
   const [t, lit, e] = start();
+  // ONE WORK, ONE ROW (2026-12-05; the practitioner: "maybe there are many duplicates?"). No key or DOI repeats, but 408
+  // titles are shared once case and punctuation are set aside: a preprint and its article, a preprint's versions, a work
+  // found with a DOI and without, and works that only share a title, as peer review reports do. Rows sharing a title are
+  // compared on year, journal and DOI, so none merges by itself: every pair waits for the reader under Review pairs, who
+  // decides and chooses the row that stays (the practitioner, 2026-12-05: "Review all 484").
+  const dedup = {type: 'deduplicate_points', id: id('deduplicate_points'), x: 340, y: 300, params: {label: 'One row per work', format: 'table',
+    blockColumns: ['title'], blockMatch: 'folded', compareColumns: ['year', 'journal', 'doi'], nameField: 'name', nameMatch: 'exact', fuzzyThreshold: 0.88,
+    blockDistanceM: 500, nearDistanceM: 50, matchThreshold: 2, reviewThreshold: 1, decisions: []}};
   // Which journals publish it?
   const journals = {type: 'group_table', id: id('group_table'), x: 640, y: 40, params: {label: 'Works in each journal', by: ['issn', 'journal'], aggregate: 'count'}};
   const journalsOut = {type: 'table_output', id: id('table_output'), x: 940, y: 40, params: {label: 'Works in each journal'}};
@@ -78,7 +107,8 @@ const workflows = [];
   const years = {type: 'group_table', id: id('group_table'), x: 640, y: 300, params: {label: 'Works each year', by: ['year'], aggregate: 'count'}};
   const chart = {type: 'chart_output', id: id('chart_output'), x: 940, y: 300, params: {label: 'Works each year', chartTitle: 'Open-access field epidemiology, works each year'}};
   // Where are its authors' institutions?
-  const appraise = {type: 'appraise_works', id: id('appraise_works'), x: 640, y: 560, params: {label: 'Appraise works'}};
+  const types = {type: 'table_input', id: id('table_input'), x: 340, y: 760, params: {label: 'Literature types', keys: classKeys, valueField: 'n', data: classTable}};
+  const appraise = {type: 'appraise_works', id: id('appraise_works'), x: 640, y: 560, params: {label: 'Appraise works', classMode: 'single'}};
   const countries = {type: 'appraised_works_table', id: id('appraised_works_table'), x: 940, y: 560, params: {label: 'Countries of works', mart: 'countries'}};
   const byCountry = {type: 'group_table', id: id('group_table'), x: 1240, y: 560, params: {label: 'Works in each country', by: ['country'], aggregate: 'count'}};
   const area = studyArea(id('study_area'), 1240, 820);
@@ -91,12 +121,26 @@ const workflows = [];
   const nodes = {type: 'shape_table_as_network', id: id('shape_table_as_network'), x: 1240, y: 1080, params: {label: 'Countries, linked by shared works', ...shape, gives: 'nodes', layout: 'force', seed: 1}};
   const links = {type: 'shape_table_as_network', id: id('shape_table_as_network'), x: 1240, y: 1300, params: {label: 'Links between countries', ...shape, gives: 'links'}};
   const network = {type: 'network_output', id: id('network_output'), x: 1540, y: 1180, params: {label: 'Countries whose authors publish together'}};
-  workflows.push(workflow(1, 'Which journals publish open-access field epidemiology, how many works a year, and where are their authors?', [t, lit, journals, journalsOut, years, chart,
-    appraise, countries, byCountry, area, join, map, nodes, links, network],
-    [e, edge(lit.id, journals.id, 'records'), edge(journals.id, journalsOut.id, 'table'), edge(lit.id, years.id, 'records'), edge(years.id, chart.id, 'records'),
-     edge(lit.id, appraise.id, 'works'), edge(appraise.id, countries.id, 'works'), edge(countries.id, byCountry.id, 'records'),
+  // Who writes together in Eurosurveillance? (2026-12-05: the author network added.) The authors of works, each work's
+  // journal brought from the search, Eurosurveillance's kept, and shaped as a membership network: an author compared by
+  // ORCID, else OpenAlex's author ID, else name. One journal and not the whole search: the force layout of all 130,969
+  // authors was measured to take hours (Fieldwork's TODO, 2026-12-05), and Select rows names another journal.
+  const authors = {type: 'appraised_works_table', id: id('appraised_works_table'), x: 940, y: 1560, params: {label: 'Authors of works', mart: 'authors'}};
+  const journalOf = {type: 'relate_table', id: id('relate_table'), x: 1240, y: 1560, params: {label: "Each work's journal", on: 'work', bring: 'journal', several: 'each'}};
+  const oneJournal = {type: 'select_rows', id: id('select_rows'), x: 1540, y: 1560, params: {label: 'Eurosurveillance', keyColumn: 'journal', values: ['Eurosurveillance']}};
+  const byAuthor = {shape: 'membership', member: 'orcid', thenBy: 'openalex_author', name: 'author', noIdentifier: 'name', group: 'work', counting: 'full'};
+  const authorNodes = {type: 'shape_table_as_network', id: id('shape_table_as_network'), x: 1840, y: 1460, params: {label: 'Authors, linked by shared works', ...byAuthor, gives: 'nodes', layout: 'force', seed: 1}};
+  const authorLinks = {type: 'shape_table_as_network', id: id('shape_table_as_network'), x: 1840, y: 1680, params: {label: 'Links between authors', ...byAuthor, gives: 'links'}};
+  const authorNetwork = {type: 'network_output', id: id('network_output'), x: 2140, y: 1560, params: {label: 'Who writes together in Eurosurveillance'}};
+  workflows.push(workflow(1, 'Which journals publish open-access field epidemiology, how many works a year, and where are their authors?', [t, lit, dedup, journals, journalsOut, years, chart,
+    types, appraise, countries, byCountry, area, join, map, nodes, links, network, authors, journalOf, oneJournal, authorNodes, authorLinks, authorNetwork],
+    [e, edge(lit.id, dedup.id, 'records'), edge(dedup.id, journals.id, 'records'), edge(journals.id, journalsOut.id, 'table'), edge(dedup.id, years.id, 'records'), edge(years.id, chart.id, 'records'),
+     edge(dedup.id, appraise.id, 'works'), edge(types.id, appraise.id, 'classes'), edge(appraise.id, countries.id, 'works'), edge(countries.id, byCountry.id, 'records'),
      edge(byCountry.id, join.id, 'records'), edge(area.id, join.id, 'area'), edge(join.id, map.id, 'polygons'),
-     edge(countries.id, nodes.id, 'records'), edge(countries.id, links.id, 'records'), edge(nodes.id, network.id, 'nodes'), edge(links.id, network.id, 'links')]));
+     edge(countries.id, nodes.id, 'records'), edge(countries.id, links.id, 'records'), edge(nodes.id, network.id, 'nodes'), edge(links.id, network.id, 'links'),
+     edge(appraise.id, authors.id, 'works'), edge(authors.id, journalOf.id, 'records'), edge(dedup.id, journalOf.id, 'related'),
+     edge(journalOf.id, oneJournal.id, 'records'), edge(oneJournal.id, authorNodes.id, 'records'), edge(oneJournal.id, authorLinks.id, 'records'),
+     edge(authorNodes.id, authorNetwork.id, 'nodes'), edge(authorLinks.id, authorNetwork.id, 'links')]));
 }
 
 const bundle = {schema: 'fieldwork/project-document/1', exportedAt: new Date().toISOString(), project: {schema: 'fieldwork/project/2', id: project,
@@ -116,7 +160,7 @@ for (const w of workflows) {
   const failed = run.unfinished?.length ? run.unfinished.map(u => `${u.nodeId}: ${u.message}`).join('; ') : '';
   if (failed) throw new Error(`${w.document.name}: ${failed}`);
   console.log(`ran in ${Date.now() - t0} ms: ${w.document.name}`);
-  for (const r of run.receipts) if (r.method && /group_table|join_table|appraise|appraised|shape_table/.test(r.nodeId)) console.log(`  ${r.nodeId}: ${r.method.slice(0, 300)}`);
+  for (const r of run.receipts) if (r.method && /deduplicate|group_table|join_table|appraise|appraised|shape_table|relate_table|select_rows/.test(r.nodeId)) console.log(`  ${r.nodeId}: ${r.method.slice(0, 300)}`);
 }
 const text = JSON.stringify(bundle);
 writeFileSync(join(root, 'fieldwork-project.json.gz'), gzipSync(text));

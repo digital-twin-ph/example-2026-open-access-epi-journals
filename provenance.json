@@ -36,8 +36,8 @@
   "by": "scripts/build_project.mjs",
   "fieldwork": {
    "repository": "https://github.com/fieldwork-app/fieldwork",
-   "commit": "358fe132",
-   "version": "0.214.0 (in development)"
+   "commit": "466d3db6",
+   "version": "0.216.0 (in development)"
   },
   "boundaries": {
    "repository": "https://github.com/digital-twin-ph/boundaries",
@@ -52,5 +52,10 @@
   "sha256": "40dfc97db11763e1cc1da76040e561b20ac077cb4cca1653befc3430cffd32d9"
  },
  "licence": "LICENSE-data",
- "doesNotEstablish": "That any work found is about field epidemiology: nobody has read them. The counts are of what the sources held on 2026-12-01."
+ "doesNotEstablish": "That any work found is about field epidemiology: nobody has read them. The counts are of what the sources held on 2026-12-01.",
+ "classes": {
+  "file": "data/work-classes.csv",
+  "classes": 19,
+  "from": "Fieldwork's experiment 232: the study designs by appraisal tool, and the kinds of article that are not studies; each with its reporting guideline from the EQUATOR Network"
+ }
 }

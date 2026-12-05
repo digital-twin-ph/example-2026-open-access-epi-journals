@@ -1,12 +1,13 @@
 # Open-access field epidemiology, 2020 to 2025: which journals, how many a year, and where
 
-A worked example for [Fieldwork](https://github.com/fieldwork-app/fieldwork). It asks four questions of the published
+A worked example for [Fieldwork](https://github.com/fieldwork-app/fieldwork). It asks five questions of the published
 literature, using Fieldwork's own steps, and records where those steps fell short:
 
 1. **Which journals publish open-access field epidemiology?**
 2. **How many works a year?**
 3. **Where are the institutions of the authors?**
 4. **Which countries' authors publish together?**
+5. **Who writes together in Eurosurveillance?**
 
 The search: the terms *field epidemiology*, *outbreak investigation* and *field epidemiology training* (any one of
 them), open access only, published 2020 to 2025, in OpenAlex, Europe PMC and PubMed Central, every page each source
@@ -22,19 +23,25 @@ holds. Run on 1 December 2026.
 
 ## In Fieldwork
 
-`fieldwork-project.json.gz` is the project: one workflow, one search, four branches.
+`fieldwork-project.json.gz` is the project: one workflow, one search, five branches.
 
-- **Search terms** → **Find literature for each term**, the search as kept (no network when it runs).
+- **Search terms** → **Find literature for each term**, the search as kept (no network when it runs) → **Deduplicate
+  records**, *One row per work*: rows sharing a title, case and punctuation set aside, compared on year, journal and
+  DOI. Every branch below reads its works from here.
 - **Total within groups** by journal (ISSN and name) → **Table**: works in each journal.
 - **Total within groups** by year → **Chart**: works each year.
-- **Appraise works** (no work decided: every work is *not screened*) → **Table of appraised works**, one row per
+- **Appraise works** (no work decided: every work is *not screened*), with **Literature types** (`data/work-classes.csv`)
+  as its classes, one class a work and none given yet → **Table of appraised works**, one row per
   country of a work → **Total within groups** by country → **Join a table to the study area**, the study area
   *The world's countries, for a world map* (Natural Earth 1:50m) → **Map**.
 - The same table of countries → two **Shape as a network** steps, members `country` linked by the `work` they share,
   counted fully, one giving the nodes (placed by forces from seed 1) and one the links → **Network**.
+- **Table of appraised works**, one row per author of a work → **Relate a column from another table**, each work's
+  journal → **Select rows**, Eurosurveillance → two **Shape as a network** steps, an author compared by ORCID, else
+  OpenAlex's author ID, else name, linked by the works they share → **Network**.
 
-It is one workflow because a project file holds each workflow's data inline: four workflows would hold the search
-four times.
+It is one workflow because a project file holds each workflow's data inline: five workflows would hold the search
+five times.
 
 ## What it finds
 
@@ -69,6 +76,21 @@ Kingdom (153), France (149), Germany (133), Brazil (130). Where a country sits i
 sit, mean nothing a reader can measure; and the network says who publishes this topic together, not where the disease
 is.
 
+**Who writes together in Eurosurveillance.** 2,469 authors and 25,994 links from 239 works: 57 connected groups, the
+largest of 1,803 authors, and 3 authors with no link. 1,419 authors are compared by ORCID and 1,050 by name. One
+journal, not the whole search: the search's 130,969 authors would take hours to lay out in a browser (measured on
+4,000 to 8,000 authors, 2026-12-05). Select rows names another journal.
+
+**Works that may be one work.** No DOI and no work key repeats, but 484 pairs of works share a title once case and
+punctuation are set aside: a preprint and its article, the versions of one preprint, a work found with a DOI and
+without, and works that only share a title, as peer review reports do. None is merged: each waits under **Review
+pairs** in *One row per work*, for the reader to decide and to choose the row that stays. 53 works came with no title
+and are not compared. Until they are decided, every count here includes both works of a pair.
+
+**Literature types.** `data/work-classes.csv` holds 19 classes: the study designs as appraisal tools and EQUATOR's
+reporting guidelines name them, and the kinds of article that are not studies (after Fieldwork's experiment 232). No
+work is classed: classing is the reader's, in Appraise works' Configure….
+
 **The outlines are drawn for a map of the world, never measured from.** Until 2026-12-04 the map used geoBoundaries'
 233 countries, 1.75 million vertices, which hung Edge when the study area was opened; Natural Earth's, with the changes, are 248 and 98,022
 (Fieldwork's experiment 52).
@@ -88,6 +110,14 @@ Found by building this example, each fixed in Fieldwork 0.210 with a test that f
 | 23 of 233 countries refused as a study area (the antimeridian, Antarctica, simplified rings) | An outline taken as published is kept as published |
 | A search of every page could not be saved on the device | Kept in the device's payload store |
 
+Found on 2026-12-05, each fixed in Fieldwork 0.216 with a test that failed first:
+
+| Found | Done |
+| --- | --- |
+| Deduplicate records matched a table's rows exactly as written, so one title written two ways was two | Matched setting aside case and punctuation, if chosen |
+| Rows with no title were taken for one title: 53 works, 1,378 pairs | A row with nothing to match on is not compared, and is counted |
+| A missing title was written "(no title)" | Left empty, in searches kept before too |
+
 ## Files
 
 | File | What it is |
@@ -95,6 +125,7 @@ Found by building this example, each fixed in Fieldwork 0.210 with a test that f
 | `fieldwork-project.json.gz` | The Fieldwork project |
 | `data/terms.csv` | The search terms |
 | `data/search.json.gz` | The search as Fieldwork kept it, abstracts removed |
+| `data/work-classes.csv` | The literature types Appraise works offers as classes |
 | `scripts/search.mjs` | Runs the search with Fieldwork's own search (an OpenAlex key needed) |
 | `scripts/build_project.mjs` | Builds the project with Fieldwork's own modules and runs it before writing |
 | `provenance.json` | What was run, when, and with which versions |
