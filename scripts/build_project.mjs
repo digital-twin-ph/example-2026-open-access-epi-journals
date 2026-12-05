@@ -97,7 +97,7 @@ const workflows = [];
   // found with a DOI and without, and works that only share a title, as peer review reports do. Rows sharing a title are
   // compared on year, journal and DOI, so none merges by itself: every pair waits for the reader under Review pairs, who
   // decides and chooses the row that stays (the practitioner, 2026-12-05: "Review all 484").
-  const dedup = {type: 'deduplicate_points', id: id('deduplicate_points'), x: 340, y: 300, params: {label: 'One row per work', format: 'table',
+  const dedup = {type: 'deduplicate_records', id: id('deduplicate_records'), x: 340, y: 300, params: {label: 'One row per work', format: 'table',
     blockColumns: ['title'], blockMatch: 'folded', compareColumns: ['year', 'journal', 'doi'], nameField: 'name', nameMatch: 'exact', fuzzyThreshold: 0.88,
     blockDistanceM: 500, nearDistanceM: 50, matchThreshold: 2, reviewThreshold: 1, decisions: []}};
   // Which journals publish it?
