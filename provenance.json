@@ -36,8 +36,8 @@
   "by": "scripts/build_project.mjs",
   "fieldwork": {
    "repository": "https://github.com/fieldwork-app/fieldwork",
-   "commit": "33272cd2",
-   "version": "0.217.0 (in development)"
+   "commit": "6a70d908",
+   "version": "0.218.0 (in development)"
   },
   "boundaries": {
    "repository": "https://github.com/digital-twin-ph/boundaries",
@@ -49,10 +49,10 @@
    "source": "Natural Earth 1:50m countries, 5.1.2, public domain, with France's overseas departments split off, Gibraltar from geoBoundaries (CC BY 4.0) and Kosovo coded XKX: drawn for a world map, never measured from"
   },
   "file": "fieldwork-project.json.gz",
-  "sha256": "180e1a6a453713c3e640bb246e5f32a2bf1d1fd5cb5b3757f444692d6cd32488"
+  "sha256": "5f4f63458bb7e751714d04a7e3402b3c72b9cac599cd87257cc18442c8fc113e"
  },
  "licence": "LICENSE-data",
- "doesNotEstablish": "That any work found is about field epidemiology: nobody has read them. The counts are of what the sources held on 2026-12-06 (UTC).",
+ "doesNotEstablish": "That any work found is about field epidemiology: six were read on their title and abstract, by the example, to show how, and the rest by nobody. The six decisions and their literature types are a draft for the practitioner's review. The counts are of what the sources held on 2026-12-06 (UTC).",
  "classes": {
   "file": "data/work-classes.csv",
   "classes": 19,

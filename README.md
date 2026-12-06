@@ -31,8 +31,8 @@ the figures here are from the second run.
   DOI. Every branch below reads its works from here.
 - **Total within groups** by venue type, work type and journal (ISSN and name) → **Table**: works in each venue.
 - **Total within groups** by year → **Chart**: works each year.
-- **Appraise works** (no work decided: every work is *not screened*), with **Literature types** (`data/work-classes.csv`)
-  as its classes, one class a work and none given yet → **Table of appraised works**, one row per
+- **Appraise works**, with **Literature types** (`data/work-classes.csv`) as its classes, one class a work; six works
+  decided and classed to show how, the rest *not screened* → **Table of appraised works**, one row per
   country of a work → **Total within groups** by country → **Join a table to the study area**, the study area
   *The world's countries, for a world map* (Natural Earth 1:50m) → **Map**.
 - The same table of countries → two **Shape as a network** steps, members `country` linked by the `work` they share,
@@ -40,6 +40,7 @@ the figures here are from the second run.
 - **Table of appraised works**, one row per author of a work → **Relate a column from another table**, each work's
   journal → **Select rows**, Eurosurveillance → two **Shape as a network** steps, an author compared by ORCID, else
   OpenAlex's author ID, else name, linked by the works they share → **Network**.
+- **Table of appraised works**, one row per decision → **Table**; one row per class of a work → **Table**.
 
 It is one workflow because a project file holds each workflow's data inline: five workflows would hold the search
 five times.
@@ -97,8 +98,13 @@ pairs** in *One row per work*, for the reader to decide and to choose the row th
 and are not compared. Until they are decided, every count here includes both works of a pair.
 
 **Literature types.** `data/work-classes.csv` holds 19 classes: the study designs as appraisal tools and EQUATOR's
-reporting guidelines name them, and the kinds of article that are not studies (after Fieldwork's experiment 232). No
-work is classed: classing is the reader's, in Appraise works' Configure….
+reporting guidelines name them, and the kinds of article that are not studies (after Fieldwork's experiment 232). Six
+works are decided on their title and abstract and given one type each, as *Fieldwork worked example*, to show how: an
+outbreak investigation in Yemen with a case-control study is an *Outbreak report*, since the step takes one type a work;
+an evaluation of FETP-Frontline in Ethiopia a *Programme evaluation*; a systematic review of measles contact tracing, a
+qualitative study of how FETP residents learn, and an evaluation of HIV surveillance in Western Area Urban, Sierra Leone,
+each its own type. A hydroxychloroquine trial is excluded: a treatment trial, not field epidemiology. The rest is the
+reader's, in Appraise works' Configure….
 
 **The outlines are drawn for a map of the world, never measured from.** Until 2026-12-04 the map used geoBoundaries'
 233 countries, 1.75 million vertices, which hung Edge when the study area was opened; Natural Earth's, with the changes, are 248 and 98,022

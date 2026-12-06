@@ -27,6 +27,7 @@ globalThis.fetch = async url => {
 };
 const {heldWorldMap, HELD} = await from('boundaries-held.js');
 const {readUnits, publishedRings} = await from('boundary-source.js');
+const {decide, classify, readClasses} = await from('appraise-works.js');
 const {validatePublishedGeometry, boundaryFingerprint} = await from('study-area.js');
 const {syncProjectManifest} = await from('project-manifest.js');
 const {executeWorkflow, validateWorkflow} = await from('core.js');
@@ -54,8 +55,8 @@ const terms = {kind: 'data-table', keys: ['concept', 'term'], valueField: 'n', r
 
 // THE LITERATURE TYPES A WORK IS CLASSED BY (2026-12-05; the practitioner: "For epidemiology works we can use established
 // literature types for the domain"): study designs as the appraisal tools and EQUATOR's reporting guidelines name them,
-// and the kinds of article that are not studies, after Fieldwork's experiment 232. No work is classed here: classing is
-// the reader's, in Appraise works' Configure….
+// and the kinds of article that are not studies, after Fieldwork's experiment 232. A few works are classed and decided
+// below, to show how (2026-12-06); the rest is the reader's, in Appraise works' Configure….
 const csvRows = text => {
   const rows = [];let row = [], cell = '', quoted = false;
   for (let i = 0; i < text.length; i++) {
@@ -98,8 +99,7 @@ const workflows = [];
   // compared on year, journal and DOI, so none merges by itself: every pair waits for the reader under Review pairs, who
   // decides and chooses the row that stays (the practitioner, 2026-12-05: "Review all 484").
   const dedup = {type: 'deduplicate_records', id: id('deduplicate_records'), x: 340, y: 300, params: {label: 'One row per work', format: 'table',
-    blockColumns: ['title'], blockMatch: 'folded', compareColumns: ['year', 'journal', 'doi'], nameField: 'name', nameMatch: 'exact', fuzzyThreshold: 0.88,
-    blockDistanceM: 500, nearDistanceM: 50, matchThreshold: 2, reviewThreshold: 1, decisions: []}};
+    blockColumns: ['title'], blockMatch: 'folded', compareColumns: ['year', 'journal', 'doi'], nameMatch: 'exact', decisions: []}};
   // Which journals publish it? One table, the venue's type and the work's type as their sources state them first, so the
   // journals and the rest, preprint servers, repositories and works naming no venue, add up to the search.
   const journals = {type: 'group_table', id: id('group_table'), x: 640, y: 40, params: {label: 'Works in each venue', by: ['venue_type', 'work_type', 'issn', 'journal'], aggregate: 'count'}};
@@ -133,15 +133,45 @@ const workflows = [];
   const authorNodes = {type: 'shape_table_as_network', id: id('shape_table_as_network'), x: 1840, y: 1460, params: {label: 'Authors, linked by shared works', ...byAuthor, gives: 'nodes', layout: 'force', seed: 1}};
   const authorLinks = {type: 'shape_table_as_network', id: id('shape_table_as_network'), x: 1840, y: 1680, params: {label: 'Links between authors', ...byAuthor, gives: 'links'}};
   const authorNetwork = {type: 'network_output', id: id('network_output'), x: 2140, y: 1560, params: {label: 'Who writes together in Eurosurveillance'}};
+  // A FEW WORKS APPRAISED, TO SHOW HOW (the practitioner, 2026-12-06: "Exercising this means giving a few examples within
+  // the worked example"). Six works read on their title and abstract, decided with the review's criteria, and each given
+  // ONE literature type: the step takes one class a work, so an outbreak investigation with a case-control study is
+  // classed as an outbreak report, which is appraised by the design of its analytic study. A hydroxychloroquine trial is
+  // excluded: a treatment trial, not field epidemiology. The rest wait for the reader. Drafted for the practitioner's
+  // review, under the example's name.
+  const by = {name: 'Fieldwork worked example'}, known = readClasses(classTable).classes;
+  const read = [
+    ['10.2196/27442', 'include', ['domain', 'setting'], 'outbreak'],
+    ['10.1186/s12889-022-13326-2', 'include', ['population', 'setting'], 'programme_evaluation'],
+    ['10.1007/s10389-021-01590-2', 'include', ['domain', 'genre'], 'systematic_review'],
+    ['10.1186/s12909-025-06982-6', 'include', ['population'], 'qualitative'],
+    ['10.4314/sljbr.v15i2.2', 'include', ['domain', 'setting'], 'surveillance'],
+    ['10.9778/cmajo.20210069', 'exclude', ['exposure'], 'rct'],
+  ];
+  let appraisal, minute = 0;
+  for (const [work, decision, reasons, cls] of read) {
+    if (!search.works.some(w => w.key === work)) throw new Error(`${work} is not in the kept search.`);
+    const at = `2026-12-06T12:${String(minute++).padStart(2, '0')}:00.000Z`;
+    appraisal = decide(appraisal, {work, stage: 'title-abstract', decision, reasons, ...(decision === 'exclude' ? {words: 'A treatment trial, not field epidemiology.'} : {})}, by, at);
+    appraisal = classify(appraisal, {work, classes: [cls]}, by, at, {mode: 'single', known});
+  }
+  appraise.params.appraisal = appraisal;
+  const decisionsTable = {type: 'appraised_works_table', id: id('appraised_works_table'), x: 940, y: 1860, params: {label: 'Decisions on works', mart: 'decisions'}};
+  const decisionsOut = {type: 'table_output', id: id('table_output'), x: 1240, y: 1860, params: {label: 'Decisions on works'}};
+  const classesTable = {type: 'appraised_works_table', id: id('appraised_works_table'), x: 940, y: 2120, params: {label: 'Literature types of works', mart: 'classes'}};
+  const classesOut = {type: 'table_output', id: id('table_output'), x: 1240, y: 2120, params: {label: 'Literature types of works'}};
   workflows.push(workflow(1, 'Which journals publish open-access field epidemiology, how many works a year, and where are their authors?', [t, lit, dedup, journals, journalsOut, years, chart,
-    types, appraise, countries, byCountry, area, join, map, nodes, links, network, authors, journalOf, oneJournal, authorNodes, authorLinks, authorNetwork],
+    types, appraise, countries, byCountry, area, join, map, nodes, links, network, authors, journalOf, oneJournal, authorNodes, authorLinks, authorNetwork,
+    decisionsTable, decisionsOut, classesTable, classesOut],
     [e, edge(lit.id, dedup.id, 'records'), edge(dedup.id, journals.id, 'records'), edge(journals.id, journalsOut.id, 'table'), edge(dedup.id, years.id, 'records'), edge(years.id, chart.id, 'records'),
      edge(dedup.id, appraise.id, 'works'), edge(types.id, appraise.id, 'classes'), edge(appraise.id, countries.id, 'works'), edge(countries.id, byCountry.id, 'records'),
      edge(byCountry.id, join.id, 'records'), edge(area.id, join.id, 'area'), edge(join.id, map.id, 'polygons'),
      edge(countries.id, nodes.id, 'records'), edge(countries.id, links.id, 'records'), edge(nodes.id, network.id, 'nodes'), edge(links.id, network.id, 'links'),
      edge(appraise.id, authors.id, 'works'), edge(authors.id, journalOf.id, 'records'), edge(dedup.id, journalOf.id, 'related'),
      edge(journalOf.id, oneJournal.id, 'records'), edge(oneJournal.id, authorNodes.id, 'records'), edge(oneJournal.id, authorLinks.id, 'records'),
-     edge(authorNodes.id, authorNetwork.id, 'nodes'), edge(authorLinks.id, authorNetwork.id, 'links')]));
+     edge(authorNodes.id, authorNetwork.id, 'nodes'), edge(authorLinks.id, authorNetwork.id, 'links'),
+     edge(appraise.id, decisionsTable.id, 'works'), edge(decisionsTable.id, decisionsOut.id, 'table'),
+     edge(appraise.id, classesTable.id, 'works'), edge(classesTable.id, classesOut.id, 'table')]));
 }
 
 const bundle = {schema: 'fieldwork/project-document/1', exportedAt: new Date().toISOString(), project: {schema: 'fieldwork/project/2', id: project,
