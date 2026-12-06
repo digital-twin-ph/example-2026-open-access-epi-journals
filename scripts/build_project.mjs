@@ -100,9 +100,10 @@ const workflows = [];
   const dedup = {type: 'deduplicate_records', id: id('deduplicate_records'), x: 340, y: 300, params: {label: 'One row per work', format: 'table',
     blockColumns: ['title'], blockMatch: 'folded', compareColumns: ['year', 'journal', 'doi'], nameField: 'name', nameMatch: 'exact', fuzzyThreshold: 0.88,
     blockDistanceM: 500, nearDistanceM: 50, matchThreshold: 2, reviewThreshold: 1, decisions: []}};
-  // Which journals publish it?
-  const journals = {type: 'group_table', id: id('group_table'), x: 640, y: 40, params: {label: 'Works in each journal', by: ['issn', 'journal'], aggregate: 'count'}};
-  const journalsOut = {type: 'table_output', id: id('table_output'), x: 940, y: 40, params: {label: 'Works in each journal'}};
+  // Which journals publish it? One table, the venue's type and the work's type as their sources state them first, so the
+  // journals and the rest, preprint servers, repositories and works naming no venue, add up to the search.
+  const journals = {type: 'group_table', id: id('group_table'), x: 640, y: 40, params: {label: 'Works in each venue', by: ['venue_type', 'work_type', 'issn', 'journal'], aggregate: 'count'}};
+  const journalsOut = {type: 'table_output', id: id('table_output'), x: 940, y: 40, params: {label: 'Works in each venue'}};
   // How many a year?
   const years = {type: 'group_table', id: id('group_table'), x: 640, y: 300, params: {label: 'Works each year', by: ['year'], aggregate: 'count'}};
   const chart = {type: 'chart_output', id: id('chart_output'), x: 940, y: 300, params: {label: 'Works each year', chartTitle: 'Open-access field epidemiology, works each year'}};

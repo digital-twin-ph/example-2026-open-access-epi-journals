@@ -11,15 +11,16 @@ literature, using Fieldwork's own steps, and records where those steps fell shor
 
 The search: the terms *field epidemiology*, *outbreak investigation* and *field epidemiology training* (any one of
 them), open access only, published 2020 to 2025, in OpenAlex, Europe PMC and PubMed Central, every page each source
-holds. Run on 1 December 2026.
+holds. Run on 1 December 2026, and again on 6 December 2026 (UTC) to carry each work's venue type and work type;
+the figures here are from the second run.
 
 | Source | Works sent | Of | Requests |
 | --- | --- | --- | --- |
-| OpenAlex | 20,669 | 20,669 | 104 |
-| Europe PMC | 6,763 | 6,763 | 7 |
-| PubMed Central | 9,999 | 12,616 | 52 (it gives at most 10,000 IDs for one search) |
+| OpenAlex | 20,745 | 20,745 | 104 |
+| Europe PMC | 6,753 | 6,753 | 7 |
+| PubMed Central | 9,999 | 12,627 | 52 (it gives at most 10,000 IDs for one search) |
 
-**25,634 works** after works found by more than one source were merged by DOI.
+**25,749 works** after works found by more than one source were merged by DOI.
 
 ## In Fieldwork
 
@@ -28,7 +29,7 @@ holds. Run on 1 December 2026.
 - **Search terms** → **Find literature for each term**, the search as kept (no network when it runs) → **Deduplicate
   records**, *One row per work*: rows sharing a title, case and punctuation set aside, compared on year, journal and
   DOI. Every branch below reads its works from here.
-- **Total within groups** by journal (ISSN and name) → **Table**: works in each journal.
+- **Total within groups** by venue type, work type and journal (ISSN and name) → **Table**: works in each venue.
 - **Total within groups** by year → **Chart**: works each year.
 - **Appraise works** (no work decided: every work is *not screened*), with **Literature types** (`data/work-classes.csv`)
   as its classes, one class a work and none given yet → **Table of appraised works**, one row per
@@ -45,43 +46,51 @@ five times.
 
 ## What it finds
 
-**Journals.** 4,105 journals by ISSN. Most works:
+**Journals.** 4,112 journals by ISSN. Most works:
 
 | Works | ISSN | Journal |
 | --- | --- | --- |
-| 3,456 | 1937-8688 | Pan African Medical Journal |
+| 3,452 | 1937-8688 | Pan African Medical Journal |
 | 369 | 3088-2311 | Weekly Epidemiological Surveillance Report, Thailand (named in Thai by OpenAlex) |
 | 367 | 1932-6203 | PLoS ONE |
 | 353 | 1664-302X | Frontiers in Microbiology |
-| 319 | 1080-6040 | Emerging Infectious Diseases |
+| 320 | 1080-6040 | Emerging Infectious Diseases |
 
-2,664 works have no ISSN: preprint servers (Research Square, medRxiv, bioRxiv), repositories (Zenodo, university
-repositories) and books, and 498 with no journal named at all.
+2,684 works have no ISSN. **Works in each venue** gives them with the rest, by the types their sources state: OpenAlex
+calls the venue of 581 a repository and the work a preprint, of 562 a repository and a dissertation, of 440 a
+repository and an article (Zenodo among them), and of 177 an ebook platform and a book chapter; Europe PMC calls 239 a
+preprint and names their server. Most works with no ISSN: Research Square 330, medRxiv 288, Zenodo 153, ScholarWorks at
+Western Michigan University 138, bioRxiv 75. 251 name no venue at all, and 40 have neither a venue type nor a work
+type. 23 journal articles OpenAlex placed in a repository take their journal from another location.
 
-**Years.** 3,741 in 2020, 4,792 in 2021, 4,477 in 2022, 3,876 in 2023, 4,089 in 2024, 4,653 in 2025, and 6 dated 2026 by
+Over the whole search, 2,610 works found by PubMed Central alone have no type: its summaries are not read for one.
+Europe PMC's types are its lists of publication types as written, such as *research-article; Journal Article*, so the
+table has 178 pairs of types, and Europe PMC's and OpenAlex's words for one kind of work are different rows.
+
+**Years.** 3,728 in 2020, 4,810 in 2021, 4,492 in 2022, 3,901 in 2023, 4,109 in 2024, 4,703 in 2025, and 6 dated 2026 by
 their sources, kept as given.
 
-**Countries.** 18,222 works name at least one country for an author's institution; 7,412 name none. 195 countries are
+**Countries.** 18,326 works name at least one country for an author's institution; 7,423 name none. 195 countries are
 named, and all 195 join to the world's countries, 197 of 248 units carrying a value. Six join only because of changes
 made to Natural Earth's countries for this map (2026-12-04): French Guiana (GF, 75 authorships), Réunion (RE, 47),
 Guadeloupe (GP, 23) and Martinique (MQ, 5), which Natural Earth draws within France, are split off as units of their own;
-Gibraltar (GI, 2), which it does not draw at 1:50m, is geoBoundaries' outline; and Kosovo (XK, 23) has XKX, geoBoundaries'
+Gibraltar (GI, 2), which it does not draw at 1:50m, is geoBoundaries' outline; and Kosovo (XK, 22) has XKX, geoBoundaries'
 code, with XK, OpenAlex's, in Fieldwork's table. A work with authors in three countries counts
 once in each.
 
-**Countries publishing together.** 195 countries and 5,129 links: two countries are linked when a work has authors'
+**Countries publishing together.** 195 countries and 5,130 links: two countries are linked when a work has authors'
 institutions in both, and a link's weight is the number of such works. Six connected groups: 190 countries in one, and
 5 with no link, named only on works with no other country. Most linked: the United States (170 countries), the United
-Kingdom (153), France (149), Germany (133), Brazil (130). Where a country sits in the drawing, and how far apart two
+Kingdom (153), France (148), Germany (133), Brazil and Switzerland (130 each). Where a country sits in the drawing, and how far apart two
 sit, mean nothing a reader can measure; and the network says who publishes this topic together, not where the disease
 is.
 
-**Who writes together in Eurosurveillance.** 2,469 authors and 25,994 links from 239 works: 57 connected groups, the
-largest of 1,803 authors, and 3 authors with no link. 1,419 authors are compared by ORCID and 1,050 by name. One
-journal, not the whole search: the search's 130,969 authors would take hours to lay out in a browser (measured on
+**Who writes together in Eurosurveillance.** 2,472 authors and 26,007 links from 239 works: 58 connected groups, the
+largest of 1,793 authors, and 3 authors with no link. 1,425 authors are compared by ORCID, 589 by OpenAlex's author ID
+and 458 by name. One journal, not the whole search: the search's 131,329 authors would take hours to lay out in a browser (measured on
 4,000 to 8,000 authors, 2026-12-05). Select rows names another journal.
 
-**Works that may be one work.** No DOI and no work key repeats, but 484 pairs of works share a title once case and
+**Works that may be one work.** No DOI and no work key repeats, but 528 pairs of works share a title once case and
 punctuation are set aside: a preprint and its article, the versions of one preprint, a work found with a DOI and
 without, and works that only share a title, as peer review reports do. None is merged: each waits under **Review
 pairs** in *One row per work*, for the reader to decide and to choose the row that stays. 53 works came with no title
@@ -118,6 +127,13 @@ Found on 2026-12-05, each fixed in Fieldwork 0.216 with a test that failed first
 | Rows with no title were taken for one title: 53 works, 1,378 pairs | A row with nothing to match on is not compared, and is counted |
 | A missing title was written "(no title)" | Left empty, in searches kept before too |
 
+Found on 2026-12-01, done in Fieldwork 0.217 with a test that failed first:
+
+| Found | Done |
+| --- | --- |
+| 2,593 works in one blank row of the journal table: no ISSN, and nothing to say what they were | Each work's venue type and work type, as its source states them; one table with the types first |
+| 38 journal articles counted under "PubMed Central", OpenAlex's repository | The journal taken from another of the work's locations |
+
 ## Files
 
 | File | What it is |
@@ -132,8 +148,8 @@ Found on 2026-12-05, each fixed in Fieldwork 0.216 with a test that failed first
 
 ## What this does not establish
 
-A work found matched the words; nobody has read it. The counts are of what three sources held on 1 December 2026, and
-PubMed Central's last 2,617 works were not read. A country is an author's institution's country, not the study's
+A work found matched the words; nobody has read it. The counts are of what three sources held on 6 December 2026 (UTC),
+and PubMed Central's last 2,628 works were not read. A country is an author's institution's country, not the study's
 setting. Nothing here ranks journals by quality.
 
 ## Licence and credit

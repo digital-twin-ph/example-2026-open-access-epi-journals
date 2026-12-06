@@ -2,7 +2,7 @@
  "what": "An open-access literature search on field epidemiology, 2020 to 2025, in three sources, and the Fieldwork project that asks which journals, how many a year and where.",
  "search": {
   "by": "scripts/search.mjs",
-  "ran": "2026-12-01T04:45:08Z to 2026-12-01T04:51:00Z",
+  "ran": "2026-12-06T00:27:43Z to 2026-12-06T00:32:32Z",
   "terms": "data/terms.csv",
   "openAccessOnly": true,
   "years": [
@@ -11,33 +11,33 @@
   ],
   "sources": {
    "openalex": {
-    "sent": 20669,
-    "reported": 20669,
+    "sent": 20745,
+    "reported": 20745,
     "requests": 104
    },
    "europe-pmc": {
-    "sent": 6763,
-    "reported": 6763,
+    "sent": 6753,
+    "reported": 6753,
     "requests": 7
    },
    "pmc": {
     "sent": 9999,
-    "reported": 12616,
+    "reported": 12627,
     "requests": 52,
     "stopped": "PubMed Central gives at most 10,000 IDs for one search"
    }
   },
-  "works": 25634,
-  "abstractsRemoved": 21143,
+  "works": 25749,
+  "abstractsRemoved": 21255,
   "file": "data/search.json.gz",
-  "sha256": "8fb06e908b197fc24da0c3f52b21d69a445777f1e93a25bb93215cedbf753ce9"
+  "sha256": "d69507b3e047a987e4aacaf9b51e1db8abae62a338f13a91a20770f64d9a665a"
  },
  "project": {
   "by": "scripts/build_project.mjs",
   "fieldwork": {
    "repository": "https://github.com/fieldwork-app/fieldwork",
-   "commit": "9ac44b0d",
-   "version": "0.216.0 (in development)"
+   "commit": "33272cd2",
+   "version": "0.217.0 (in development)"
   },
   "boundaries": {
    "repository": "https://github.com/digital-twin-ph/boundaries",
@@ -49,10 +49,10 @@
    "source": "Natural Earth 1:50m countries, 5.1.2, public domain, with France's overseas departments split off, Gibraltar from geoBoundaries (CC BY 4.0) and Kosovo coded XKX: drawn for a world map, never measured from"
   },
   "file": "fieldwork-project.json.gz",
-  "sha256": "40dfc97db11763e1cc1da76040e561b20ac077cb4cca1653befc3430cffd32d9"
+  "sha256": "180e1a6a453713c3e640bb246e5f32a2bf1d1fd5cb5b3757f444692d6cd32488"
  },
  "licence": "LICENSE-data",
- "doesNotEstablish": "That any work found is about field epidemiology: nobody has read them. The counts are of what the sources held on 2026-12-01.",
+ "doesNotEstablish": "That any work found is about field epidemiology: nobody has read them. The counts are of what the sources held on 2026-12-06 (UTC).",
  "classes": {
   "file": "data/work-classes.csv",
   "classes": 19,
