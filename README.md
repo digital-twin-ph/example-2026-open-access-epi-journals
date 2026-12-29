@@ -40,7 +40,8 @@ the figures here are from the second run.
 - **Table of appraised works**, one row per author of a work → **Relate a column from another table**, each work's
   journal → **Select rows**, Eurosurveillance → two **Shape as a network** steps, an author compared by ORCID, else
   OpenAlex's author ID, else name, linked by the works they share → **Network**.
-- **Table of appraised works**, one row per decision → **Table**; one row per class of a work → **Table**.
+- **Table of appraised works**, one row per decision → **Table**; one row per class of a work → **Table**; and PRISMA 2020 screening flow counts (`flow`) → **Chart** (`flow`, titled *PRISMA 2020 screening flow (6 appraised; 25,743 awaiting review)*).
+- **Writing towards:** `Bibliometric review` (`bibliometric-review`).
 
 It is one workflow because a project file holds each workflow's data inline: five workflows would hold the search
 five times.
