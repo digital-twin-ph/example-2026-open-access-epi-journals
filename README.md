@@ -40,8 +40,9 @@ the figures here are from the second run.
 - **Table of appraised works**, one row per author of a work → **Relate a column from another table**, each work's
   journal → **Select rows**, Eurosurveillance → two **Shape as a network** steps, an author compared by ORCID, else
   OpenAlex's author ID, else name, linked by the works they share → **Network**.
+- **Apply ruleset** (*Country named in title*, 35 major field epidemiology countries matched in `title`, order-independent so multi-country titles remain unassigned) → **Total within groups** by `title_country` → **Table** and **Join a table to the study area** (*The world's countries*) → **Map** (*Works by country named in the title*).
 - **Table of appraised works**, one row per decision → **Table**; one row per class of a work → **Table**; and PRISMA 2020 screening flow counts (`flow`) → **Chart** (`flow`, titled *PRISMA 2020 screening flow (6 appraised; 25,743 awaiting review)*).
-- **Writing towards:** `Bibliometric review` (`bibliometric-review`).
+- **Writing towards:** `Bibliometric review` (`bibliometric-review`) and `Story map` (`story-map`, 5 chapters contrasting institutional geography against countries named in titles).
 
 It is one workflow because a project file holds each workflow's data inline: five workflows would hold the search
 five times.
@@ -79,6 +80,15 @@ Guadeloupe (GP, 23) and Martinique (MQ, 5), which Natural Earth draws within Fra
 Gibraltar (GI, 2), which it does not draw at 1:50m, is geoBoundaries' outline; and Kosovo (XK, 22) has XKX, geoBoundaries'
 code, with XK, OpenAlex's, in Fieldwork's table. A work with authors in three countries counts
 once in each.
+
+**Countries named in titles vs. institutional countries.** Applying an auditable 35-country `title` ruleset
+unambiguously matches **6,654 works** to a single country (92 titles name two or more of the 35 countries and are left
+unassigned; 19,003 name none). While institutional counts concentrate in high-income hubs — US (4,647), UK (2,008),
+China (1,528), India (1,019), Australia (957), Germany (914), Canada (890), France (808), Italy (805), Switzerland (788),
+with Nigeria 11th at 701 — title-named settings shift sharply toward Sub-Saharan Africa and South Asia: **Nigeria
+(838)**, **China (656)**, **Ethiopia (529)**, **India (442)**, **United States (258)**, **Ghana (240)**, **Kenya
+(229)**, **Pakistan (228)**, **Uganda (218)**, **South Africa (216)**, and **United Kingdom (206)**. This is a
+transparent first pass over titles rather than a full-text study-setting classification.
 
 **Countries publishing together.** 195 countries and 5,130 links: two countries are linked when a work has authors'
 institutions in both, and a link's weight is the number of such works. Six connected groups: 190 countries in one, and

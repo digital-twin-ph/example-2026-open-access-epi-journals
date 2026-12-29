@@ -49,7 +49,7 @@
    "source": "Natural Earth 1:50m countries, 5.1.2, public domain, with France's overseas departments split off, Gibraltar from geoBoundaries (CC BY 4.0) and Kosovo coded XKX: drawn for a world map, never measured from"
   },
   "file": "fieldwork-project.json.gz",
-  "sha256": "c6dc77f964ad66aa238d6e1cf2ba876a1af60604456df6cfc8f23618a80fc447"
+  "sha256": "d5fb9d0c07a6e45f05b702bebe9134c054add397dd8453fcbf157a3325c067ca"
  },
  "licence": "LICENSE-data",
  "doesNotEstablish": "That any work found is about field epidemiology: six were read on their title and abstract, by the example, to show how, and the rest by nobody. The six decisions and their literature types are a draft for the practitioner's review. The counts are of what the sources held on 2026-12-06 (UTC).",
