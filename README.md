@@ -41,8 +41,9 @@ the figures here are from the second run.
   journal → **Select rows**, Eurosurveillance → two **Shape as a network** steps, an author compared by ORCID, else
   OpenAlex's author ID, else name, linked by the works they share → **Network**.
 - **Apply ruleset** (*Country named in title*, 35 major field epidemiology countries matched in `title`, order-independent so multi-country titles remain unassigned) → **Total within groups** by `title_country` → **Table** and **Join a table to the study area** (*The world's countries*) → **Map** (*Works by country named in the title*).
+- **World Bank income group and GDP per capita** (`data/world-bank-income-gdp.csv`, 217 economies, CC BY 4.0) related to institutional country counts, title-named country counts, and paired first/last authors (`Select rows` on `role = first` and `role = last` from `Authors of works`) → **Total within groups** → two **Charts** (*Author-institution country-works by World Bank income group* and *Title-named setting works by World Bank income group*) and a **Heat map** (*First author × Last (senior) author World Bank income group*), each with explicit unmatched-row **Decisions**.
 - **Table of appraised works**, one row per decision → **Table**; one row per class of a work → **Table**; and PRISMA 2020 screening flow counts (`flow`) → **Chart** (`flow`, titled *PRISMA 2020 screening flow (6 appraised; 25,743 awaiting review)*).
-- **Writing towards:** `Bibliometric review` (`bibliometric-review`) and `Story map` (`story-map`, 5 chapters contrasting institutional geography against countries named in titles).
+- **Writing towards:** `Bibliometric review` (`bibliometric-review`) and `Story map` (`story-map`, 8 chapters contrasting institutional geography, title-named settings, World Bank income groups, and first/last author GDP classes).
 
 It is one workflow because a project file holds each workflow's data inline: five workflows would hold the search
 five times.
@@ -81,14 +82,33 @@ Gibraltar (GI, 2), which it does not draw at 1:50m, is geoBoundaries' outline; a
 code, with XK, OpenAlex's, in Fieldwork's table. A work with authors in three countries counts
 once in each.
 
-**Countries named in titles vs. institutional countries.** Applying an auditable 35-country `title` ruleset
-unambiguously matches **6,654 works** to a single country (92 titles name two or more of the 35 countries and are left
-unassigned; 19,003 name none). While institutional counts concentrate in high-income hubs — US (4,647), UK (2,008),
-China (1,528), India (1,019), Australia (957), Germany (914), Canada (890), France (808), Italy (805), Switzerland (788),
-with Nigeria 11th at 701 — title-named settings shift sharply toward Sub-Saharan Africa and South Asia: **Nigeria
-(838)**, **China (656)**, **Ethiopia (529)**, **India (442)**, **United States (258)**, **Ghana (240)**, **Kenya
-(229)**, **Pakistan (228)**, **Uganda (218)**, **South Africa (216)**, and **United Kingdom (206)**. This is a
-transparent first pass over titles rather than a full-text study-setting classification.
+**Countries named in titles vs. institutional countries, by World Bank income group.** Every institutional country
+code in the search comes from an OpenAlex ROR-matched institution (18,326 of 18,326 works; 190,573 of 190,573
+institution entries; 0 without a ROR ID), so ROR coverage bias against FETPs and local ministries of health contributes
+alongside funding concentration. Joining World Bank economy income classifications and GDP per capita
+(`data/world-bank-income-gdp.csv`, `NY.GDP.PCAP.CD`, 217 economies, CC BY 4.0) quantifies the divergence without
+needing two maps:
+
+| World Bank income group | Institutional country-works (n = 29,549) | Share | Title-named setting works (35 countries, n = 6,654) | Share |
+| --- | ---: | ---: | ---: | ---: |
+| High income | 17,801 | 60.2% | 1,356 | 20.4% |
+| Upper middle income | 5,646 | 19.1% | 1,443 | 21.7% |
+| Lower middle income | 4,326 | 14.6% | 2,796 | 42.0% |
+| Low income | 1,588 | 5.4% | 1,059 | 15.9% |
+| Not classified by World Bank | 188 | 0.6% | 0 | 0.0% |
+
+Applying the auditable 35-country `title` ruleset unambiguously matches **6,654 works** to a single country (92 titles
+name two or more and are left unassigned; 19,003 name none), shifting the top countries from US (4,647), UK (2,008),
+China (1,528), and India (1,019) by author institution to **Nigeria (838)**, **China (656)**, **Ethiopia (529)**,
+**India (442)**, **United States (258)**, **Ghana (240)**, **Kenya (229)**, **Pakistan (228)**, **Uganda (218)**,
+**South Africa (216)**, and **United Kingdom (206)** by title mention.
+
+**First author × Last (senior) author World Bank income group.** Pairing each work's `first` and `last` author by
+their ROR-matched World Bank income group across **13,332** multi-author works (excluding 1,431 where either author
+carries multi-country affiliations) yields a **2.7 : 1** North–South senior-author asymmetry: **450** works pair a
+Low- or Middle-income first author with a High-income senior author (69 Low→High, 185 Lower-middle→High, 196
+Upper-middle→High) versus **167** in the reverse direction (22 High→Low, 68 High→Lower-middle, 77 High→Upper-middle),
+while High→High accounts for **7,735** works (58.0%) versus **452** Low→Low (3.4%).
 
 **Countries publishing together.** 195 countries and 5,130 links: two countries are linked when a work has authors'
 institutions in both, and a link's weight is the number of such works. Six connected groups: 190 countries in one, and
@@ -159,6 +179,7 @@ Found on 2026-12-01, done in Fieldwork 0.217 with a test that failed first:
 | `data/terms.csv` | The search terms |
 | `data/search.json.gz` | The search as Fieldwork kept it, abstracts removed |
 | `data/work-classes.csv` | The literature types Appraise works offers as classes |
+| `data/world-bank-income-gdp.csv` | World Bank economy income groups and GDP per capita (`NY.GDP.PCAP.CD`, 217 economies, CC BY 4.0) |
 | `scripts/search.mjs` | Runs the search with Fieldwork's own search (an OpenAlex key needed) |
 | `scripts/build_project.mjs` | Builds the project with Fieldwork's own modules and runs it before writing |
 | `provenance.json` | What was run, when, and with which versions |

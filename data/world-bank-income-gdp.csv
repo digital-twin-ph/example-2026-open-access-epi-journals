@@ -1,0 +1,218 @@
+country,country_name,income_group,gdp_per_capita_usd
+AW,Aruba,High income,39785
+AF,Afghanistan,Low income,417
+AO,Angola,Lower middle income,3106
+AL,Albania,Upper middle income,12986
+AD,Andorra,High income,55144
+AE,United Arab Emirates,High income,53365
+AR,Argentina,Upper middle income,14944
+AM,Armenia,Upper middle income,9495
+AS,American Samoa,High income,
+AG,Antigua and Barbuda,High income,23877
+AU,Australia,High income,65369
+AT,Austria,High income,63602
+AZ,Azerbaijan,Upper middle income,7413
+BI,Burundi,Low income,254
+BE,Belgium,High income,60864
+BJ,Benin,Lower middle income,1964
+BF,Burkina Faso,Low income,1148
+BD,Bangladesh,Lower middle income,2597
+BG,Bulgaria,High income,20431
+BH,Bahrain,High income,30541
+BS,"Bahamas, The",High income,42723
+BA,Bosnia and Herzegovina,Upper middle income,10672
+BY,Belarus,Upper middle income,10283
+BZ,Belize,Upper middle income,7884
+BM,Bermuda,High income,145922
+BO,Bolivia,Lower middle income,5148
+BR,Brazil,Upper middle income,10713
+BB,Barbados,High income,28365
+BN,Brunei Darussalam,High income,32160
+BT,Bhutan,Lower middle income,4587
+BW,Botswana,Upper middle income,7777
+CF,Central African Republic,Low income,874
+CA,Canada,High income,55728
+CH,Switzerland,High income,114829
+JG,Channel Islands,High income,74586
+CL,Chile,High income,17995
+CN,China,Upper middle income,13862
+CI,Cote d'Ivoire,Lower middle income,3050
+CM,Cameroon,Lower middle income,1983
+CD,"Congo, Dem. Rep.",Low income,823
+CG,"Congo, Rep.",Lower middle income,2515
+CO,Colombia,Upper middle income,8556
+KM,Comoros,Lower middle income,2034
+CV,Cabo Verde,Upper middle income,5796
+CR,Costa Rica,High income,19970
+CU,Cuba,Upper middle income,
+CW,Curacao,High income,24325
+KY,Cayman Islands,High income,107017
+CY,Cyprus,High income,43880
+CZ,Czechia,High income,35832
+DE,Germany,High income,61283
+DJ,Djibouti,Lower middle income,3791
+DM,Dominica,Upper middle income,11207
+DK,Denmark,High income,78372
+DO,Dominican Republic,Upper middle income,11059
+DZ,Algeria,Upper middle income,6051
+EC,Ecuador,Upper middle income,7125
+EG,"Egypt, Arab Rep.",Lower middle income,3086
+ER,Eritrea,Low income,
+ES,Spain,High income,38690
+EE,Estonia,High income,34656
+ET,Ethiopia,Low income,933
+FI,Finland,High income,56411
+FJ,Fiji,Upper middle income,6617
+FR,France,High income,48985
+FO,Faroe Islands,High income,81150
+FM,"Micronesia, Fed. Sts.",Upper middle income,4526
+GA,Gabon,Upper middle income,9160
+GB,United Kingdom,High income,57679
+GE,Georgia,Upper middle income,10045
+GH,Ghana,Lower middle income,3257
+GI,Gibraltar,High income,
+GN,Guinea,Lower middle income,2811
+GM,"Gambia, The",Low income,993
+GW,Guinea-Bissau,Low income,1123
+GQ,Equatorial Guinea,Upper middle income,6615
+GR,Greece,High income,27064
+GD,Grenada,Upper middle income,12449
+GL,Greenland,High income,58499
+GT,Guatemala,Upper middle income,6598
+GU,Guam,High income,
+GY,Guyana,High income,32016
+HK,"Hong Kong SAR, China",High income,56950
+HN,Honduras,Lower middle income,3598
+HR,Croatia,High income,27419
+HT,Haiti,Lower middle income,2694
+HU,Hungary,High income,25908
+ID,Indonesia,Upper middle income,5060
+IM,Isle of Man,High income,90015
+IN,India,Lower middle income,2670
+IE,Ireland,High income,124328
+IR,"Iran, Islamic Rep.",Upper middle income,4796
+IQ,Iraq,Upper middle income,4875
+IS,Iceland,High income,98168
+IL,Israel,High income,60911
+IT,Italy,High income,43422
+JM,Jamaica,Upper middle income,8003
+JO,Jordan,Upper middle income,5348
+JP,Japan,High income,35951
+KZ,Kazakhstan,Upper middle income,14696
+KE,Kenya,Lower middle income,2363
+KG,Kyrgyz Republic,Lower middle income,3081
+KH,Cambodia,Lower middle income,2872
+KI,Kiribati,Lower middle income,2804
+KN,St. Kitts and Nevis,High income,25010
+KR,"Korea, Rep.",High income,36408
+KW,Kuwait,High income,32312
+LA,Lao PDR,Lower middle income,2325
+LB,Lebanon,Lower middle income,6305
+LR,Liberia,Low income,910
+LY,Libya,Upper middle income,5974
+LC,St. Lucia,Upper middle income,14746
+LI,Liechtenstein,High income,220162
+LK,Sri Lanka,Upper middle income,5002
+LS,Lesotho,Lower middle income,1066
+LT,Lithuania,High income,33289
+LU,Luxembourg,High income,147360
+LV,Latvia,High income,26623
+MO,"Macao SAR, China",High income,75289
+MF,St. Martin (French part),High income,
+MA,Morocco,Lower middle income,4713
+MC,Monaco,High income,312317
+MD,Moldova,Upper middle income,8562
+MG,Madagascar,Low income,595
+MV,Maldives,Upper middle income,14617
+MX,Mexico,Upper middle income,13907
+MH,Marshall Islands,Upper middle income,8356
+MK,North Macedonia,Upper middle income,11108
+ML,Mali,Low income,1196
+MT,Malta,High income,47998
+MM,Myanmar,Lower middle income,1541
+ME,Montenegro,Upper middle income,14995
+MN,Mongolia,Upper middle income,7101
+MP,Northern Mariana Islands,High income,
+MZ,Mozambique,Low income,661
+MR,Mauritania,Lower middle income,2325
+MU,Mauritius,Upper middle income,14164
+MW,Malawi,Low income,636
+MY,Malaysia,Upper middle income,13139
+NA,Namibia,Lower middle income,4876
+NC,New Caledonia,High income,29266
+NE,Niger,Low income,760
+NG,Nigeria,Lower middle income,1224
+NI,Nicaragua,Lower middle income,3173
+NL,Netherlands,High income,73131
+NO,Norway,High income,94594
+NP,Nepal,Lower middle income,1536
+NR,Naoero,High income,14640
+NZ,New Zealand,High income,49591
+OM,Oman,High income,19970
+PK,Pakistan,Lower middle income,1601
+PA,Panama,High income,19841
+PE,Peru,Upper middle income,9684
+PH,Philippines,Upper middle income,4171
+PW,Palau,High income,19910
+PG,Papua New Guinea,Lower middle income,3076
+PL,Poland,High income,28592
+PR,Puerto Rico (US),High income,40620
+KP,"Korea, Dem. People's Rep.",Low income,
+PT,Portugal,High income,30568
+PY,Paraguay,Upper middle income,7027
+PS,West Bank and Gaza,Lower middle income,3171
+PF,French Polynesia,High income,24389
+QA,Qatar,High income,75019
+RO,Romania,High income,22671
+RU,Russian Federation,High income,17547
+RW,Rwanda,Low income,1124
+SA,Saudi Arabia,High income,34445
+SD,Sudan,Low income,1165
+SN,Senegal,Lower middle income,2244
+SG,Singapore,High income,98814
+SB,Solomon Islands,Lower middle income,2086
+SL,Sierra Leone,Low income,846
+SV,El Salvador,Upper middle income,5767
+SM,San Marino,High income,59871
+SO,"Somalia, Fed. Rep.",Low income,673
+RS,Serbia,Upper middle income,15504
+SS,South Sudan,Low income,
+ST,Sao Tome and Principe,Lower middle income,4044
+SR,Suriname,Upper middle income,7416
+SK,Slovak Republic,High income,28540
+SI,Slovenia,High income,37704
+SE,Sweden,High income,63845
+SZ,Eswatini,Lower middle income,4300
+SX,Sint Maarten (Dutch part),High income,43142
+SC,Seychelles,High income,19449
+SY,Syrian Arab Republic,Low income,
+TC,Turks and Caicos Islands,High income,39257
+TD,Chad,Low income,1022
+TG,Togo,Lower middle income,1384
+TH,Thailand,Upper middle income,8056
+TJ,Tajikistan,Lower middle income,1637
+TM,Turkmenistan,Upper middle income,6540
+TL,Timor-Leste,Lower middle income,1410
+TO,Tonga,Upper middle income,6593
+TT,Trinidad and Tobago,High income,18955
+TN,Tunisia,Lower middle income,4639
+TR,Turkiye,Upper middle income,18664
+TV,Tuvalu,Upper middle income,7399
+TZ,Tanzania,Lower middle income,1319
+UG,Uganda,Low income,1206
+UA,Ukraine,Upper middle income,5866
+UY,Uruguay,High income,25216
+US,United States,High income,90027
+UZ,Uzbekistan,Lower middle income,4563
+VC,St. Vincent and the Grenadines,Upper middle income,11964
+VE,"Venezuela, RB",Lower middle income,3495
+VG,British Virgin Islands,High income,
+VI,Virgin Islands (U.S.),High income,
+VN,Viet Nam,Upper middle income,5066
+VU,Vanuatu,Lower middle income,4009
+WS,Samoa,Upper middle income,5873
+XK,Kosovo,Upper middle income,7880
+YE,"Yemen, Rep.",Low income,
+ZA,South Africa,Upper middle income,6945
+ZM,Zambia,Lower middle income,1427
+ZW,Zimbabwe,Lower middle income,2877

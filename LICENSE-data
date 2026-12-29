@@ -15,3 +15,7 @@ The world's countries in the project file are Natural Earth's countries at 1:50m
 departments are Natural Earth's own pieces of France, split off as units of their own. Gibraltar's outline is
 geoBoundaries' (https://www.geoboundaries.org, GIB-ADM0-6346334), CC BY 4.0, drawn from Sentinel-2 land cover: credit
 geoBoundaries and the source it names. The boundaries repository's provenance.json lists each change.
+
+Economy income classifications and GDP per capita in data/world-bank-income-gdp.csv are from World Bank Open Data
+(indicator NY.GDP.PCAP.CD, https://data.worldbank.org/indicator/NY.GDP.PCAP.CD, retrieved 2026-12-28), released under
+CC BY 4.0 (https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets).

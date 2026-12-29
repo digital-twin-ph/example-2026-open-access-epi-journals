@@ -49,7 +49,7 @@
    "source": "Natural Earth 1:50m countries, 5.1.2, public domain, with France's overseas departments split off, Gibraltar from geoBoundaries (CC BY 4.0) and Kosovo coded XKX: drawn for a world map, never measured from"
   },
   "file": "fieldwork-project.json.gz",
-  "sha256": "d5fb9d0c07a6e45f05b702bebe9134c054add397dd8453fcbf157a3325c067ca"
+  "sha256": "0f58e925b079c02e0882fbb899a6c27b3f75a246a17a2bbfa1a476e1301a46c6"
  },
  "licence": "LICENSE-data",
  "doesNotEstablish": "That any work found is about field epidemiology: six were read on their title and abstract, by the example, to show how, and the rest by nobody. The six decisions and their literature types are a draft for the practitioner's review. The counts are of what the sources held on 2026-12-06 (UTC).",
@@ -57,5 +57,16 @@
   "file": "data/work-classes.csv",
   "classes": 19,
   "from": "Fieldwork's experiment 232: the study designs by appraisal tool, and the kinds of article that are not studies; each with its reporting guideline from the EQUATOR Network"
+ },
+ "economicData": {
+  "file": "data/world-bank-income-gdp.csv",
+  "sha256": "2e50c327546fd51b44e69bf3fc326f37c75149c692de381dbf4829d5e6e6bace",
+  "economies": 217,
+  "withGdp": 204,
+  "source": "World Bank Open Data (economy income classifications and indicator NY.GDP.PCAP.CD, current US$, latest available 2023-2025)",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD",
+  "retrieved": "2026-12-28",
+  "licence": "CC-BY-4.0",
+  "licenceSource": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets"
  }
 }
